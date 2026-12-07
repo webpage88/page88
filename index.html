@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#9bdce5">
+<title>PAGE 88 — Digital Sound System</title>
+<style>
+:root{--deep:#073c52;--blue:#0c6d89;--aqua:#9ff5ef;--line:#ffffffb8}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--deep);font:14px/1.4 "Trebuchet MS",Arial,sans-serif;overflow-x:hidden;
+background:radial-gradient(ellipse at 15% 10%,#fff 0,transparent 28%),radial-gradient(ellipse at 85% 80%,#eaffed 0,transparent 26%),linear-gradient(135deg,#8bd4e2,#c8f5e6 48%,#72c1db)}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.35;background:repeating-linear-gradient(120deg,transparent 0 45px,#fff5 46px 48px)}
+.bubble{position:fixed;border-radius:50%;pointer-events:none;background:radial-gradient(circle at 32% 27%,#fff 0 5%,#ffffff99 8%,#b8f8ff66 28%,#5abbd222 68%,transparent 72%);filter:blur(.2px);animation:float 12s ease-in-out infinite}
+.b1{width:170px;height:170px;left:4%;bottom:8%}.b2{width:90px;height:90px;right:8%;top:10%;animation-delay:-5s}.b3{width:45px;height:45px;right:20%;bottom:13%;animation-delay:-8s}
+@keyframes float{50%{transform:translateY(-25px) translateX(10px)}}
+.wrap{position:relative;width:min(960px,94vw);margin:0 auto;padding:38px 0 28px}
+header{text-align:center;margin-bottom:25px}
+h1{margin:0;font-size:clamp(48px,10vw,84px);letter-spacing:.17em;line-height:1;font-weight:900;color:#faffff;
+-webkit-text-stroke:1px #ffffff;text-shadow:0 2px 0 #5aafc2,0 5px 0 #398da6,0 9px 18px #1b647855}
+header p{margin:13px 0 0;text-transform:uppercase;letter-spacing:.34em;font-size:10px;color:#176174}
+.scene{padding:16px;border:1px solid #ffffffd9;border-radius:28px;background:linear-gradient(145deg,#ffffffa8,#d6ffff66 45%,#7cc9dc55);box-shadow:0 24px 65px #1a6c8040,inset 0 2px 4px #fff;backdrop-filter:blur(18px)}
+.player{border:1px solid #e4ffff;border-radius:17px;overflow:hidden;background:linear-gradient(#d6e7e9,#a4c7ce 18%,#d3e7e8 20%,#789da6 21%,#c1d9dc 100%);box-shadow:0 8px 24px #174b5c35,inset 0 1px 0 #fff}
+.titlebar{height:35px;display:flex;align-items:center;justify-content:space-between;padding:0 13px;color:#f4ffff;font-weight:bold;font-size:12px;letter-spacing:.12em;background:linear-gradient(90deg,#064b67,#1b91a6 55%,#65c6c7);text-shadow:0 1px 2px #00384e}
+.dots{letter-spacing:4px;color:#d8ffff}
+.interior{padding:15px;background:linear-gradient(135deg,#dcebed,#a8c9ce 50%,#e8f6f4)}
+.topgrid{display:grid;grid-template-columns:1fr 190px;gap:14px}
+.display{min-height:128px;padding:15px;border:1px solid #5e8b91;border-radius:8px;background:linear-gradient(145deg,#0b2b36,#164a51);box-shadow:inset 0 3px 10px #0009,0 1px #fff;color:#9fffe5;position:relative;overflow:hidden}
+.display:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.16;background:repeating-linear-gradient(0deg,transparent 0 3px,#9fffe4 4px)}
+.trackname{font:bold 19px/1.2 "Courier New",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 0 10px #6effd4}
+.subline{font:11px "Courier New",monospace;color:#70c9b2;margin-top:8px}
+.clock{position:absolute;right:13px;top:13px;font:bold 27px "Courier New",monospace;color:#d6ffe7;text-shadow:0 0 12px #a0ffdd}
+.visual{width:100%;height:48px;display:block;margin-top:12px;position:relative;z-index:1}
+.coverbox{border:1px solid #fff;border-radius:9px;padding:5px;background:linear-gradient(145deg,#fff,#8abac3);box-shadow:0 4px 12px #285d6a45}
+.cover{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:5px;background:radial-gradient(circle at 30% 25%,#fff,#91d8d4 42%,#277e9b)}
+.coverlabel{text-align:center;font:9px "Courier New",monospace;letter-spacing:.15em;margin-top:5px;color:#205b68}
+.controls{display:flex;align-items:center;gap:8px;margin-top:13px}
+.ctrl{height:39px;min-width:43px;border:1px solid #fff;border-radius:8px;color:#174d5c;font-size:17px;font-weight:bold;cursor:pointer;background:linear-gradient(#fff,#d1e7e9 45%,#9dbdc3);box-shadow:0 2px 0 #6e9da5,0 4px 8px #164c5a30}
+.ctrl:active{transform:translateY(2px);box-shadow:0 0 0 #6e9da5}
+.ctrl.play{min-width:62px;background:linear-gradient(#fff,#c6fff0 45%,#6ec8c0);font-size:21px}
+.spacer{flex:1}
+.volume{display:flex;align-items:center;gap:7px;font:10px "Courier New",monospace}
+input[type=range]{accent-color:#197e8e;cursor:pointer}
+.volume input{width:80px}
+.seekrow{display:flex;gap:9px;align-items:center;margin-top:12px;font:10px "Courier New",monospace;color:#245a64}
+.seekrow input{flex:1;min-width:0}
+.lower{display:grid;grid-template-columns:1fr 190px;gap:14px;margin-top:14px}
+.playlist{border:1px solid #759ca4;border-radius:8px;background:linear-gradient(#163943,#0b2832);padding:10px;color:#9fffe5;min-height:112px;box-shadow:inset 0 2px 8px #0008}
+.listhead{font:bold 10px "Courier New",monospace;color:#80d7c3;letter-spacing:.15em;margin-bottom:7px}
+.song{display:flex;gap:10px;align-items:center;padding:6px 7px;border-radius:4px;font:11px "Courier New",monospace;color:#baffeb}
+.song.active{background:#1a7180;color:#fff;text-shadow:0 0 7px #9ffff0}
+.song .num{opacity:.65}
+.sideinfo{display:flex;flex-direction:column;justify-content:space-between;gap:10px}
+.badgebox{padding:12px;border:1px solid #fff;border-radius:8px;background:linear-gradient(145deg,#ffffffb8,#9bd8dc99);box-shadow:inset 0 1px #fff}
+.badgebox strong{display:block;font-size:12px;letter-spacing:.12em}
+.badgebox small{display:block;margin-top:5px;font-size:10px;opacity:.72}
+.status{font:10px "Courier New",monospace;color:#1a6672}
+.foot{text-align:center;margin-top:20px;font-size:10px;letter-spacing:.25em;color:#236a78}
+.admin{display:block;text-align:center;margin:14px auto 0;font-size:10px;color:#286a78;opacity:.7;cursor:pointer;text-decoration:underline}
+.admin input{display:none}
+@media(max-width:600px){.wrap{padding-top:27px}.scene{padding:9px;border-radius:20px}.interior{padding:10px}.topgrid,.lower{grid-template-columns:1fr 105px;gap:9px}.display{min-height:119px;padding:10px}.clock{font-size:20px}.trackname{font-size:15px}.controls{gap:5px}.ctrl{min-width:36px;height:36px}.ctrl.play{min-width:48px}.volume input{width:55px}.sideinfo .badgebox{padding:8px}.sideinfo .badgebox strong{font-size:10px}}
+</style>
+</head>
+<body>
+<div class="bubble b1"></div><div class="bubble b2"></div><div class="bubble b3"></div>
+<main class="wrap">
+<header><h1>PAGE 88</h1><p>your personal frequency · press play</p></header>
+<section class="scene">
+<div class="player">
+<div class="titlebar"><span>PAGE 88 // DIGITAL SOUND SYSTEM</span><span class="dots">● ● ●</span></div>
+<div class="interior">
+<div class="topgrid">
+<div class="display">
+<div class="trackname" id="trackName">WELCOME TO PAGE 88</div>
+<div class="subline" id="subline">AUDIO SYSTEM READY // 001</div>
+<div class="clock" id="clock">00:00</div>
+<canvas class="visual" id="visualizer" width="620" height="100"></canvas>
+</div>
+<div class="coverbox"><img class="cover" id="cover" src="cover.jpg" alt="PAGE 88 album artwork"><div class="coverlabel">NOW TRANSMITTING</div></div>
+</div>
+<div class="controls">
+<button class="ctrl" id="prev" title="Previous">|◀</button>
+<button class="ctrl play" id="play" title="Play">▶</button>
+<button class="ctrl" id="stop" title="Stop">■</button>
+<button class="ctrl" id="next" title="Next">▶|</button>
+<span class="spacer"></span><div class="volume">VOL <input id="volume" type="range" min="0" max="1" step=".01" value=".85"></div>
+</div>
+<div class="seekrow"><span id="elapsed">0:00</span><input id="seek" type="range" min="0" max="1000" value="0"><span id="length">0:00</span></div>
+<div class="lower">
+<div class="playlist"><div class="listhead">PLAYLIST // SELECT A TRACK</div><div id="songs"><div class="song active"><span class="num">01</span><span>album.mp3</span></div></div></div>
+<div class="sideinfo">
+<div class="badgebox"><strong>PAGE 88</strong><small>INDEPENDENT AUDIO TRANSMISSION<br>EST. 2026</small></div>
+<div class="badgebox"><strong class="status" id="status">● SYSTEM ONLINE</strong><small>STEREO · 44.1 KHZ<br>LIVE SPECTRUM ANALYSIS</small></div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<label class="admin">ADD / PREVIEW AUDIO & COVER (OWNER TOOL)<input id="upload" type="file" accept="audio/*,image/*" multiple></label>
+<div class="foot">PAGE 88 · THANK YOU FOR LISTENING</div>
+</main>
+<audio id="audio" preload="metadata"></audio>
+<script>
+/* Replace album.mp3 and cover.jpg with your own hosted files.
+   Add more tracks to PLAYLIST below if you have an album with multiple songs. */
+const PLAYLIST = [{title:"Your album",file:"album.mp3"}];
+const COVER = "cover.jpg";
+const audio=document.getElementById("audio"),playBtn=document.getElementById("play");
+const canvas=document.getElementById("visualizer"),ctx=canvas.getContext("2d");
+let index=0,ac=null,analyser=null,source=null,data=null,raf=0,urls=[];
+const fmt=s=>Number.isFinite(s)?`${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,"0")}`:"0:00";
+document.getElementById("cover").src=COVER;
+function load(i,autoplay=false){index=(i+PLAYLIST.length)%PLAYLIST.length;audio.src=PLAYLIST[index].file;audio.load();document.getElementById("trackName").textContent=PLAYLIST[index].title.toUpperCase();document.getElementById("subline").textContent=`PAGE 88 // TRACK ${String(index+1).padStart(2,"0")}`;document.querySelectorAll(".song").forEach((s,n)=>s.classList.toggle("active",n===index));if(autoplay)audio.play().catch(()=>document.getElementById("status").textContent="ADD ALBUM AUDIO FILE");}
+function renderList(){document.getElementById("songs").innerHTML=PLAYLIST.map((s,n)=>`<div class="song ${n===index?"active":""}"><span class="num">${String(n+1).padStart(2,"0")}</span><span>${s.title}</span></div>`).join("");}
+async function setupAudio(){if(!ac){ac=new(window.AudioContext||window.webkitAudioContext)();analyser=ac.createAnalyser();analyser.fftSize=128;analyser.smoothingTimeConstant=.78;source=ac.createMediaElementSource(audio);source.connect(analyser);analyser.connect(ac.destination);data=new Uint8Array(analyser.frequencyBinCount);}if(ac.state==="suspended")await ac.resume();}
+function draw(){raf=requestAnimationFrame(draw);const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h);if(analyser)analyser.getByteFrequencyData(data);const bars=54,gap=4,bw=(w-(bars-1)*gap)/bars;for(let i=0;i<bars;i++){let v=analyser?data[Math.floor(i*data.length/bars)]/255:0.025+Math.abs(Math.sin(Date.now()/650+i*.42))*.035;let bh=Math.max(3,v*h*.92);let g=ctx.createLinearGradient(0,h-bh,0,h);g.addColorStop(0,"#c5ffe8");g.addColorStop(.45,"#5de4cf");g.addColorStop(1,"#1684a0");ctx.fillStyle=g;ctx.shadowColor="#6effe0";ctx.shadowBlur=analyser?8:2;ctx.fillRect(i*(bw+gap),h-bh,bw,bh);}ctx.shadowBlur=0;}
+function startDraw(){cancelAnimationFrame(raf);draw();}
+playBtn.addEventListener("click",async()=>{if(audio.paused){try{await setupAudio();await audio.play();}catch(e){document.getElementById("status").textContent="AUDIO FILE NOT FOUND";}}else audio.pause();});
+audio.addEventListener("play",()=>{playBtn.textContent="Ⅱ";document.getElementById("status").textContent="● TRANSMITTING";startDraw();});
+audio.addEventListener("pause",()=>{playBtn.textContent="▶";document.getElementById("status").textContent="● PAUSED";});
+audio.addEventListener("loadedmetadata",()=>document.getElementById("length").textContent=fmt(audio.duration));
+audio.addEventListener("timeupdate",()=>{document.getElementById("elapsed").textContent=fmt(audio.currentTime);document.getElementById("clock").textContent=fmt(audio.currentTime);document.getElementById("seek").value=audio.duration?audio.currentTime/audio.duration*1000:0;});
+audio.addEventListener("ended",()=>load(index+1,true));
+document.getElementById("seek").addEventListener("input",e=>{if(audio.duration)audio.currentTime=e.target.value/1000*audio.duration;});
+document.getElementById("volume").addEventListener("input",e=>audio.volume=e.target.value);
+document.getElementById("prev").onclick=()=>load(index-1,true);
+document.getElementById("next").onclick=()=>load(index+1,true);
+document.getElementById("stop").onclick=()=>{audio.pause();audio.currentTime=0;};
+document.getElementById("songs").addEventListener("click",e=>{const row=e.target.closest(".song");if(row)load([...document.querySelectorAll(".song")].indexOf(row),true);});
+document.getElementById("upload").addEventListener("change",e=>{const files=[...e.target.files],tracks=files.filter(f=>f.type.startsWith("audio/")),art=files.find(f=>f.type.startsWith("image/"));if(tracks.length){urls.forEach(URL.revokeObjectURL);urls=[];PLAYLIST.splice(0,PLAYLIST.length,...tracks.map(f=>{const u=URL.createObjectURL(f);urls.push(u);return{title:f.name.replace(/\.[^.]+$/,""),file:u}}));renderList();load(0,false);document.getElementById("status").textContent="● LOCAL PREVIEW READY";}if(art)document.getElementById("cover").src=URL.createObjectURL(art);});
+audio.volume=.85;load(0);renderList();startDraw();
+</script>
+</body></html>

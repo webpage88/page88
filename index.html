@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PAGE 88</title>
+<style>
+*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:24px 14px;font-family:Verdana,sans-serif;color:#16465a;background:radial-gradient(circle at 15% 15%,#fff,transparent 32%),radial-gradient(circle at 85% 85%,#63e5d0aa,transparent 34%),linear-gradient(135deg,#b9eff0,#a8dce8 50%,#d6f7ef)}main{width:min(660px,100%)}header{text-align:center;margin-bottom:22px;text-shadow:0 1px white}h1{font-size:clamp(38px,8vw,58px);letter-spacing:.2em;margin:0 0 6px}header p{font-size:10px;letter-spacing:.3em;text-transform:uppercase}.player{padding:18px;border:1px solid #ffffffd9;border-radius:22px;background:linear-gradient(145deg,#ffffffc9,#d2f9f66b);box-shadow:0 18px 50px #1a687d33;backdrop-filter:blur(14px)}.top{display:flex;gap:15px;align-items:center}.cover{width:100px;height:100px;flex:none;border-radius:13px;display:grid;place-items:center;overflow:hidden;color:white;font-weight:bold;background:linear-gradient(145deg,#5bd7d0,#3986ba,#b4f1df)}.cover img{width:100%;height:100%;object-fit:cover}.meta{min-width:0}.eyebrow{font-size:9px;letter-spacing:.2em;text-transform:uppercase;opacity:.65}#trackTitle{font-size:17px;font-weight:bold;margin:9px 0;overflow-wrap:anywhere}#trackCount{font-size:10px;opacity:.65}.visualizer{height:108px;margin:17px 0 13px;padding:8px;display:flex;align-items:end;gap:4px;border-radius:12px;background:#dfffff99;border:1px solid white;overflow:hidden}.bar{flex:1;max-width:13px;min-width:2px;height:4%;border-radius:5px 5px 2px 2px;background:linear-gradient(0deg,#3c9eaf,#62dfd0 60%,#eaffff);box-shadow:0 0 7px #61dccc99}.progressrow{display:flex;align-items:center;gap:9px;font-size:9px}input[type=range]{accent-color:#2997a5;width:100%}#progress{flex:1}.controls{display:flex;justify-content:center;align-items:center;gap:13px;margin:14px 0}button{color:#16465a;border:1px solid white;cursor:pointer;background:linear-gradient(#fff,#c9f1ed);border-radius:50%;width:40px;height:40px;font-weight:bold;box-shadow:0 3px 8px #397d8a33}.play{width:52px;height:52px;font-size:19px}.volume{display:flex;gap:10px;align-items:center;max-width:190px;margin:0 auto 16px;font-size:10px}.playlist{border-top:1px solid #ffffffb8;padding-top:13px}.plhead{display:flex;justify-content:space-between;font-size:10px;letter-spacing:.15em;margin-bottom:9px}#tracks{display:grid;gap:5px;max-height:220px;overflow:auto}.track{width:100%;height:auto;min-height:38px;border-radius:9px;padding:8px 10px;display:flex;gap:10px;text-align:left;font-size:11px;background:#ffffff66;box-shadow:none}.track .name{flex:1;overflow-wrap:anywhere}.track.active{background:linear-gradient(90deg,#ffffffd9,#9ce9dfaa)}footer{text-align:center;font-size:9px;letter-spacing:.18em;opacity:.55;margin-top:17px}@media(max-width:420px){.player{padding:13px}.cover{width:82px;height:82px}}
+</style>
+</head>
+<body>
+<main><header><h1>PAGE 88</h1><p>Music for another atmosphere</p></header>
+<section class="player">
+<div class="top"><div class="cover" id="cover">PAGE<br>88</div><div class="meta"><div class="eyebrow">Now playing</div><div id="trackTitle">Select a track</div><div id="trackCount">PAGE 88 · AUDIO PLAYER</div></div></div>
+<div class="visualizer" id="visualizer"></div>
+<div class="progressrow"><span id="elapsed">0:00</span><input id="progress" type="range" min="0" max="1000" value="0"><span id="duration">0:00</span></div>
+<div class="controls"><button id="prev" title="Previous">|◀</button><button class="play" id="play" title="Play">▶</button><button id="next" title="Next">▶|</button></div>
+<label class="volume">VOLUME <input id="volume" type="range" min="0" max="1" step=".01" value=".8"></label>
+<div class="playlist"><div class="plhead"><strong>TRACK LIST</strong><span>SELECT A SONG</span></div><div id="tracks"></div></div>
+</section><footer>PAGE 88 · THANK YOU FOR LISTENING</footer></main>
+<audio id="audio" preload="metadata"></audio>
+<script>
+/*
+GITHUB FOLDER LAYOUT:
+  index.html
+  assets/
+    cover.jpg
+    music/
+      track-1.mp3
+      track-2.mp3
+      track-3.mp3
+      track-4.mp3
+
+Upload your four MP3s into assets/music and your album image into assets.
+Name the image cover.jpg (or change COVER_IMAGE below).
+Edit each title and filename in PLAYLIST to match your real songs.
+*/
+const PLAYLIST=[
+ {title:"01 — Your First Song",file:"assets/music/track-1.mp3"},
+ {title:"02 — Your Second Song",file:"assets/music/track-2.mp3"},
+ {title:"03 — Your Third Song",file:"assets/music/track-3.mp3"},
+ {title:"04 — Your Fourth Song",file:"assets/music/track-4.mp3"}
+];
+const COVER_IMAGE="assets/cover.jpg";
+const audio=document.getElementById("audio"),playBtn=document.getElementById("play"),progress=document.getElementById("progress"),tracks=document.getElementById("tracks");
+let current=0,ctx,analyser,data;
+const bars=Array.from({length:48},()=>{let b=document.createElement("i");b.className="bar";document.getElementById("visualizer").append(b);return b});
+function time(s){return Number.isFinite(s)?Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0"):"0:00"}
+function render(){tracks.innerHTML="";PLAYLIST.forEach((t,i)=>{let b=document.createElement("button");b.className="track"+(i===current?" active":"");let n=document.createElement("span");n.textContent=String(i+1).padStart(2,"0");let name=document.createElement("span");name.className="name";name.textContent=t.title;b.append(n,name,document.createTextNode("▶"));b.onclick=()=>load(i,true);tracks.append(b)});document.getElementById("trackCount").textContent=(current+1)+" / "+PLAYLIST.length+" · PAGE 88"}
+function load(i,autoplay){current=(i+PLAYLIST.length)%PLAYLIST.length;audio.src=PLAYLIST[current].file;document.getElementById("trackTitle").textContent=PLAYLIST[current].title;render();progress.value=0;if(autoplay)start()}
+function visual(){if(!analyser)return;analyser.getByteFrequencyData(data);bars.forEach((b,i)=>b.style.height=Math.max(4,(data[Math.floor(i*data.length/bars.length)]||0)/255*100)+"%");requestAnimationFrame(visual)}
+function start(){if(!ctx){let C=window.AudioContext||window.webkitAudioContext;if(C){ctx=new C();analyser=ctx.createAnalyser();analyser.fftSize=128;data=new Uint8Array(analyser.frequencyBinCount);let src=ctx.createMediaElementSource(audio);src.connect(analyser);analyser.connect(ctx.destination);visual()}}if(ctx&&ctx.state==="suspended")ctx.resume();audio.play().then(()=>{playBtn.textContent="Ⅱ"}).catch(()=>{playBtn.textContent="▶"})}
+playBtn.onclick=()=>{if(audio.paused)start();else audio.pause()};
+document.getElementById("prev").onclick=()=>load(current-1,true);document.getElementById("next").onclick=()=>load(current+1,true);
+document.getElementById("volume").oninput=e=>audio.volume=+e.target.value;
+progress.oninput=()=>{if(Number.isFinite(audio.duration))audio.currentTime=progress.value/1000*audio.duration};
+audio.ontimeupdate=()=>{document.getElementById("elapsed").textContent=time(audio.currentTime);if(Number.isFinite(audio.duration))progress.value=audio.currentTime/audio.duration*1000};
+audio.onloadedmetadata=()=>document.getElementById("duration").textContent=time(audio.duration);
+audio.onended=()=>load(current+1,true);audio.onpause=()=>playBtn.textContent="▶";audio.onplay=()=>playBtn.textContent="Ⅱ";
+let art=new Image();art.onload=()=>{let c=document.getElementById("cover");c.textContent="";c.append(art)};art.src=COVER_IMAGE;
+audio.volume=.8;load(0,false);
+</script></body></html>
